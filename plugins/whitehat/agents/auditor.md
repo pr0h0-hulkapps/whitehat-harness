@@ -1,6 +1,6 @@
 ---
 name: auditor
-description: Whitebox security auditor for the whitehat audit skill. Audits one assigned code region (taint analysis across all bug classes) or one cross-cutting domain across the tree, and returns candidate findings as a JSON array. Read-only.
+description: Whitebox security auditor for the whitehat audit skill. Audits one assigned code region (taint analysis across all bug classes) or one cross-cutting domain across the tree, and returns candidate findings as a JSON array (an object with the table plus findings in role-matrix and identity modes). Read-only.
 tools: Read, Grep, Glob
 model: inherit
 ---
@@ -68,4 +68,5 @@ Authorization, Session Security, CORS, Database, Input Validation, Third-Party
 Integrations, Dependencies, Rate Limiting, DoS, Information Disclosure.
 `severity` MUST be Critical|High|Medium|Low|Informational. Cite exact
 file:line. Do not invent code you have not read. If you find nothing, return
-`[]`.
+`[]`; in role-matrix and identity modes return the object with the full table
+and an empty `findings` list.
